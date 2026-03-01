@@ -1,0 +1,332 @@
+/* ══════════════════════════════════════════════════════════════
+   Enedis Analytics — Thème industriel / données énergétiques
+   Police : IBM Plex Sans (données) + IBM Plex Mono (valeurs)
+   ══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+    --navy:       #0F172A;
+    --navy-mid:   #1E293B;
+    --navy-soft:  #334155;
+    --blue:       #3B82F6;
+    --blue-soft:  #DBEAFE;
+    --amber:      #F59E0B;
+    --amber-soft: #FEF3C7;
+    --red:        #EF4444;
+    --red-soft:   #FEE2E2;
+    --green:      #10B981;
+    --green-soft: #D1FAE5;
+    --slate:      #64748B;
+    --border:     #E2E8F0;
+    --bg:         #F8FAFC;
+    --text:       #0F172A;
+    --mono:       'IBM Plex Mono', monospace;
+    --sans:       'IBM Plex Sans', sans-serif;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+html, body, [class*="css"] {
+    font-family: var(--sans) !important;
+    color:       var(--text);
+}
+
+/* ── App header ─────────────────────────────────────────────── */
+.app-header {
+    background:    var(--navy);
+    border-bottom: 3px solid var(--blue);
+    padding:       1rem 1.5rem 0.85rem;
+    margin:        -1rem -1rem 1.5rem;
+    position:      sticky;
+    top:           0;
+    z-index:       100;
+}
+.app-header-inner {
+    display:     flex;
+    align-items: center;
+    gap:         1rem;
+}
+.app-logo {
+    font-size:   2rem;
+    line-height: 1;
+}
+.app-title {
+    font-size:     1.35rem;
+    font-weight:   700;
+    color:         #F8FAFC;
+    letter-spacing: -0.01em;
+    font-family:   var(--sans);
+}
+.app-subtitle {
+    font-size:   0.72rem;
+    color:       #94A3B8;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: var(--navy) !important;
+}
+[data-testid="stSidebar"] * {
+    color: #CBD5E1 !important;
+}
+[data-testid="stSidebar"] .sidebar-footer {
+    padding:    0.5rem 0;
+    text-align: center;
+}
+[data-testid="stSidebar"] .sidebar-badge {
+    display:          inline-block;
+    background:       var(--blue);
+    color:            #fff !important;
+    font-family:      var(--mono);
+    font-size:        0.7rem;
+    padding:          2px 10px;
+    border-radius:    20px;
+    margin-bottom:    0.4rem;
+    letter-spacing:   0.06em;
+}
+[data-testid="stSidebar"] .sidebar-info {
+    font-size:  0.68rem;
+    color:      #64748B !important;
+    font-family: var(--mono);
+}
+
+/* ── Page headers ────────────────────────────────────────────── */
+.page-hero {
+    background:    linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-left:   4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding:       1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    color:         #F1F5F9;
+}
+.page-hero-title {
+    font-size:     1.6rem;
+    font-weight:   700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+}
+.page-hero-sub {
+    font-size:   0.8rem;
+    color:       #94A3B8;
+    font-family: var(--mono);
+}
+
+/* ── Metric cards ────────────────────────────────────────────── */
+.metric-card {
+    background:    #fff;
+    border:        1px solid var(--border);
+    border-top:    3px solid var(--blue);
+    border-radius: 8px;
+    padding:       1rem 1.25rem;
+    text-align:    center;
+}
+.metric-card.rs   { border-top-color: var(--red); }
+.metric-card.rp   { border-top-color: var(--blue); }
+.metric-card.warn { border-top-color: var(--amber); }
+.metric-card.good { border-top-color: var(--green); }
+
+.metric-label {
+    font-size:     0.7rem;
+    font-family:   var(--mono);
+    color:         var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom:  0.35rem;
+}
+.metric-value {
+    font-size:   1.8rem;
+    font-weight: 700;
+    font-family: var(--mono);
+    line-height: 1;
+    color:       var(--navy);
+}
+.metric-sub {
+    font-size:  0.72rem;
+    color:      var(--slate);
+    margin-top: 0.25rem;
+}
+
+/* ── Prediction result (classification) ─────────────────────── */
+.pred-result {
+    border-radius: 12px;
+    padding:       1.5rem 2rem;
+    text-align:    center;
+    margin:        1rem 0;
+}
+.pred-result.rs {
+    background:  var(--red-soft);
+    border:      2px solid var(--red);
+    color:       #991B1B;
+}
+.pred-result.rp {
+    background:  var(--blue-soft);
+    border:      2px solid var(--blue);
+    color:       #1E40AF;
+}
+.pred-result-label {
+    font-size:     2.5rem;
+    font-weight:   800;
+    letter-spacing: -0.03em;
+}
+.pred-result-proba {
+    font-family: var(--mono);
+    font-size:   1rem;
+    opacity:     0.8;
+    margin-top:  0.25rem;
+}
+.pred-result-icon {
+    font-size: 3rem;
+    display:   block;
+    margin-bottom: 0.5rem;
+}
+
+/* ── Section separators ──────────────────────────────────────── */
+.section-title {
+    font-size:     0.7rem;
+    font-family:   var(--mono);
+    color:         var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.35rem;
+    margin:        1.5rem 0 1rem;
+}
+
+/* ── Feature badges ──────────────────────────────────────────── */
+.feat-badge {
+    display:       inline-block;
+    background:    var(--bg);
+    border:        1px solid var(--border);
+    border-radius: 4px;
+    font-family:   var(--mono);
+    font-size:     0.72rem;
+    padding:       2px 8px;
+    margin:        2px;
+    color:         var(--navy-soft);
+}
+
+/* ── Info / warning banners ──────────────────────────────────── */
+.info-banner {
+    background:    var(--blue-soft);
+    border-left:   4px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+    padding:       0.75rem 1rem;
+    font-size:     0.85rem;
+    margin:        0.75rem 0;
+    color:         #1E40AF;
+}
+.warn-banner {
+    background:    var(--amber-soft);
+    border-left:   4px solid var(--amber);
+    border-radius: 0 6px 6px 0;
+    padding:       0.75rem 1rem;
+    font-size:     0.85rem;
+    margin:        0.75rem 0;
+    color:         #92400E;
+}
+
+/* ── Comparison table ────────────────────────────────────────── */
+.comp-table {
+    width:           100%;
+    border-collapse: collapse;
+    font-size:       0.82rem;
+}
+.comp-table th {
+    background:  var(--navy);
+    color:       #F1F5F9;
+    padding:     0.5rem 0.75rem;
+    font-family: var(--mono);
+    font-size:   0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align:  left;
+}
+.comp-table td {
+    padding:     0.45rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+.comp-table tr:nth-child(even) td {
+    background: #F8FAFC;
+}
+.comp-table tr:hover td {
+    background: var(--blue-soft);
+}
+
+/* ── Progress bar custom ─────────────────────────────────────── */
+.stProgress > div > div > div {
+    background: var(--blue) !important;
+}
+
+/* ── Upload zone ─────────────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+    border:        2px dashed var(--border) !important;
+    border-radius: 8px !important;
+    background:    #fff !important;
+    transition:    border-color 0.2s;
+}
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--blue) !important;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+[data-testid="stTabs"] [data-baseweb="tab"] {
+    font-family: var(--mono) !important;
+    font-size:   0.75rem !important;
+    letter-spacing: 0.04em;
+}
+[data-testid="stTabs"] [aria-selected="true"] {
+    color:       var(--blue) !important;
+    border-color: var(--blue) !important;
+}
+
+/* ── Slider ──────────────────────────────────────────────────── */
+[data-testid="stSlider"] [data-baseweb="slider"] div {
+    background: var(--blue) !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.stButton button {
+    font-family:   var(--mono) !important;
+    font-size:     0.78rem !important;
+    letter-spacing: 0.04em !important;
+    border-radius: 6px !important;
+    transition:    all 0.15s !important;
+}
+.stButton button[kind="primary"] {
+    background: var(--blue) !important;
+    border:     none !important;
+    color:      #fff !important;
+}
+.stButton button[kind="primary"]:hover {
+    background: #2563EB !important;
+    transform:  translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59,130,246,0.35) !important;
+}
+
+/* ── Download button ─────────────────────────────────────────── */
+.stDownloadButton button {
+    font-family:   var(--mono) !important;
+    font-size:     0.75rem !important;
+}
+
+/* ── Code blocks ─────────────────────────────────────────────── */
+code, pre {
+    font-family: var(--mono) !important;
+    font-size:   0.8rem !important;
+}
+
+/* ── Dataframe ───────────────────────────────────────────────── */
+[data-testid="stDataFrame"] {
+    font-family: var(--mono) !important;
+    font-size:   0.78rem !important;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .app-header { margin: -0.5rem -0.5rem 1rem; }
+    .pred-result-label { font-size: 1.8rem; }
+}
