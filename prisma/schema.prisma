@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model QuizAttempt {
+  id         Int      @id @default(autoincrement())
+  sessionId  String
+  questionId Int
+  correct    Boolean
+  category   String
+  answeredAt DateTime @default(now())
+}
+
+model QuizScore {
+  id        Int      @id @default(autoincrement())
+  sessionId String
+  score     Int
+  total     Int
+  category  String   @default("all")
+  createdAt DateTime @default(now())
+}
+
+model SavedTrade {
+  id          Int      @id @default(autoincrement())
+  sessionId   String
+  commodity   String
+  direction   String
+  quantity    Float
+  entryPrice  Float
+  stopLoss    Float?
+  takeProfit  Float?
+  notional    Float
+  pnlAtTarget Float?
+  riskReward  Float?
+  createdAt   DateTime @default(now())
+}
+
+model GlossaryProgress {
+  id        Int      @id @default(autoincrement())
+  sessionId String
+  termId    String
+  learned   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
