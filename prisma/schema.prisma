@@ -22,6 +22,7 @@ model QuizScore {
   score     Int
   total     Int
   category  String   @default("all")
+  timeTaken Int      @default(0)
   createdAt DateTime @default(now())
 }
 

@@ -15,11 +15,11 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const body = await req.json()
-  const { sessionId, score, total, category } = body
+  const { sessionId, score, total, category, timeTaken } = body
   if (!sessionId) return NextResponse.json({ error: 'sessionId required' }, { status: 400 })
 
   const record = await prisma.quizScore.create({
-    data: { sessionId, score, total, category: category ?? 'all' },
+    data: { sessionId, score, total, category: category ?? 'all', timeTaken: timeTaken ?? 0 } as any,
   })
   return NextResponse.json(record, { status: 201 })
 }
