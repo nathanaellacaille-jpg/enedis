@@ -125,13 +125,11 @@ export interface QuizState {
 // ─── Glossary ─────────────────────────────────────────────────────────────────
 
 export type GlossaryCategory =
-  | 'Commodités'
-  | 'Dérivés'
-  | 'Risque'
-  | 'Électricité'
-  | 'Gaz'
-  | 'Carbone'
+  | 'Trading'
+  | 'Risk'
+  | 'Produits'
   | 'Réglementation'
+  | 'Fondamentaux'
 
 export interface GlossaryTerm {
   id: string
@@ -141,6 +139,7 @@ export interface GlossaryTerm {
   fullDef: string
   formula?: string
   example?: string
+  egmUsage?: string
   related?: string[]
   tags?: string[]
 }

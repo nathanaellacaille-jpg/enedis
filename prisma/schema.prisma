@@ -47,4 +47,6 @@ model GlossaryProgress {
   termId    String
   learned   Boolean  @default(false)
   updatedAt DateTime @updatedAt
+
+  @@unique([sessionId, termId])
 }
