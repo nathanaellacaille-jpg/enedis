@@ -2,14 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import ThemeToggle from '@/components/layout/ThemeToggle'
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
-  '/': { title: 'Dashboard', subtitle: 'Vue d\'ensemble de votre préparation' },
-  '/quotes': { title: 'Terminal de Cotations', subtitle: 'Prix temps-réel simulés — Power, Gas, CO₂, Brent' },
-  '/forward-curves': { title: 'Courbes Forward', subtitle: 'Structure terme — Contango & Backwardation' },
-  '/simulator': { title: 'Simulateur de Trades', subtitle: 'Structuration Long/Short — Notionnel, P&L, Risk/Reward' },
-  '/quiz': { title: 'Quiz Adaptatif', subtitle: 'Marchés énergie, dérivés, risque, réglementation' },
-  '/glossary': { title: 'Glossaire Interactif', subtitle: '50+ termes clés des marchés énergie' },
+  '/':              { title: 'Dashboard',              subtitle: 'Vue d\'ensemble de votre préparation' },
+  '/quotes':        { title: 'Terminal de Cotations',  subtitle: 'Prix temps-réel simulés — Power, Gas, CO₂, Brent' },
+  '/forward-curves':{ title: 'Courbes Forward',        subtitle: 'Structure terme — Contango & Backwardation' },
+  '/simulator':     { title: 'Simulateur de Trades',   subtitle: 'Structuration Long/Short — Notionnel, P&L, Risk/Reward' },
+  '/quiz':          { title: 'Quiz Adaptatif',         subtitle: 'Marchés énergie, dérivés, risque, réglementation' },
+  '/glossary':      { title: 'Glossaire Interactif',   subtitle: '60 termes clés des marchés énergie' },
+  '/progress':      { title: 'Ma Progression',         subtitle: 'Bilan complet — Export PDF disponible' },
 }
 
 // Fictional ticker items for the market tape
@@ -52,12 +54,15 @@ export default function TopBar() {
           <p className="text-xs text-text-muted">{pageInfo.subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           {/* Market status */}
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md bg-bg-card border border-border-subtle">
             <div className="w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse-green" />
             <span className="text-xs font-mono text-text-secondary">EPEX OPEN</span>
           </div>
+
+          {/* Theme toggle */}
+          <ThemeToggle />
 
           {/* Clock */}
           <div className="font-mono text-sm text-text-primary tabular-nums bg-bg-card px-3 py-1.5 rounded-md border border-border-subtle">

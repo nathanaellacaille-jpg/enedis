@@ -39,7 +39,13 @@ const NAV_ITEMS = [
     href: '/glossary',
     label: 'Glossaire',
     icon: '📚',
-    description: '50+ termes clés',
+    description: '60 termes clés',
+  },
+  {
+    href: '/progress',
+    label: 'Progression',
+    icon: '📋',
+    description: 'Bilan & Export PDF',
   },
 ]
 
